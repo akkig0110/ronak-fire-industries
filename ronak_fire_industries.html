@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronak Fire Industries</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire-red: #E8290B;
+    --fire-orange: #F46B1B;
+    --fire-amber: #F59E0B;
+    --fire-dark: #0A0A0A;
+    --fire-darker: #060606;
+    --fire-charcoal: #1A1A1A;
+    --fire-light: #F5F0EB;
+    --fire-muted: #888;
+    --glow-red: rgba(232,41,11,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--fire-darker);
+    color: var(--fire-light);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 70px;
+    background: rgba(6,6,6,0.95);
+    border-bottom: 1px solid rgba(232,41,11,0.25);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon { width: 38px; height: 38px; }
+  .flame-svg { width: 100%; height: 100%; }
+
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--fire-light);
+    line-height: 1;
+  }
+
+  .nav-brand span, .section-label, .product-arrow { color: var(--fire-red); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fire-muted);
+    text-decoration: none;
+    transition: color 0.25s;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px;
+    background: var(--fire-red);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--fire-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--fire-red) !important;
+    color: var(--fire-light) !important;
+    padding: 8px 20px !important;
+    border-radius: 2px;
+    font-weight: 700 !important;
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 70px 1.5rem 0;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 80%, rgba(232,41,11,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 30% 60%, rgba(244,107,27,0.1) 0%, transparent 60%),
+      #0A0A0A;
+  }
+
+  .hero-particles { position: absolute; inset: 0; pointer-events: none; }
+
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    border-radius: 50%;
+    background: var(--fire-orange);
+    animation: rise linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.8; }
+    50% { opacity: 0.4; transform: translateY(-40vh) translateX(var(--dx)) scale(0.6); }
+    100% { transform: translateY(-80vh) translateX(calc(var(--dx)*2)) scale(0.1); opacity: 0; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--fire-red);
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+    z-index: 1;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--fire-red);
+    opacity: 0.5;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    z-index: 1;
+  }
+
+  .hero-title span { display: block; }
+  .hero-title .line2 { color: var(--fire-red); }
+  .hero-title .line3 { font-size: 0.55em; letter-spacing: 0.15em; }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--fire-muted);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    z-index: 1;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; z-index: 1; }
+
+  .btn-primary, .btn-outline {
+    padding: 14px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--fire-red);
+    color: #fff;
+    border: none;
+  }
+
+  .btn-primary:hover { background: #c41f00; transform: translateY(-2px); box-shadow: 0 8px 30px var(--glow-red); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--fire-light);
+    border: 1px solid rgba(245,240,235,0.25);
+  }
+
+  .btn-outline:hover { border-color: var(--fire-red); color: var(--fire-red); transform: translateY(-2px); }
+
+  .stats-bar {
+    background: var(--fire-charcoal);
+    border-top: 1px solid rgba(232,41,11,0.2);
+    border-bottom: 1px solid rgba(232,41,11,0.2);
+    display: flex; justify-content: center;
+    padding: 2.5rem 0;
+  }
+
+  .stats-grid { display: flex; gap: 0; max-width: 900px; width: 100%; }
+
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 2rem;
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--fire-orange);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fire-muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  section { padding: 6rem 3rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1.5px;
+    background: var(--fire-red);
+  }
+
+  .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  #products { background: var(--fire-darker); }
+  #inventory { background: var(--fire-dark); }
+  #contact { background: var(--fire-charcoal); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    margin-top: 3rem;
+    background: rgba(232,41,11,0.15);
+    border: 1.5px solid rgba(232,41,11,0.15);
+  }
+
+  .product-card {
+    background: var(--fire-charcoal);
+    padding: 2rem;
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .product-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--fire-red);
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+    transform-origin: left;
+  }
+
+  .product-card:hover { background: #222; transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .product-card:hover::after { transform: scaleX(1); }
+
+  .product-icon { width: 52px; height: 52px; margin-bottom: 1.5rem; }
+  .product-icon svg { width: 100%; height: 100%; }
+
+  .product-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fire-orange);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .product-desc {
+    font-size: 0.9rem;
+    color: var(--fire-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .product-arrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.25s;
+  }
+
+  .product-card:hover .product-arrow { gap: 14px; }
+
+  .inv-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem; margin-bottom: 2.5rem;
+  }
+
+  .sum-card {
+    background: var(--fire-charcoal);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 2px;
+    padding: 1.25rem 1.5rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+
+  .sum-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+    background: var(--accent, var(--fire-red));
+  }
+
+  .sum-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--fire-light);
+    display: block; line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .sum-lbl {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fire-muted);
+  }
+
+  .inventory-controls {
+    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+    margin: 2.5rem 0 2rem;
+  }
+
+  .search-box { flex: 1; min-width: 240px; position: relative; }
+
+  .search-box input {
+    width: 100%;
+    background: var(--fire-charcoal);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--fire-light);
+    padding: 11px 16px 11px 42px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    border-radius: 2px;
+    outline: none;
+  }
+
+  .search-box input:focus { border-color: var(--fire-red); }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #555; pointer-events: none; }
+
+  .filter-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .filter-btn {
+    background: var(--fire-charcoal);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--fire-muted);
+    padding: 9px 18px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .filter-btn:hover { border-color: var(--fire-red); color: var(--fire-light); }
+  .filter-btn.active { background: var(--fire-red); border-color: var(--fire-red); color: #fff; }
+
+  .inventory-table-wrap { overflow-x: auto; border: 1px solid rgba(255,255,255,0.07); }
+
+  table.inv-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .inv-table thead { background: var(--fire-charcoal); }
+
+  .inv-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fire-muted);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .inv-table th.sort-active { color: var(--fire-orange); }
+  .inv-table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.2s, transform 0.15s; }
+  .inv-table tbody tr:hover { background: rgba(232,41,11,0.06); transform: translateX(4px); }
+  .inv-table td { padding: 14px 18px; vertical-align: middle; }
+  .inv-table td:first-child { font-weight: 600; }
+
+  .product-code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--fire-muted);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .badge-green { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .badge-amber { background: rgba(245,158,11,0.15); color: #fbbf24; }
+  .badge-red { background: rgba(232,41,11,0.15); color: #f87171; }
+  .badge-blue { background: rgba(59,130,246,0.12); color: #60a5fa; }
+
+  .stock-bar-wrap { display: flex; align-items: center; gap: 10px; min-width: 130px; }
+  .stock-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+  .stock-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
+  .stock-num { font-size: 0.85rem; font-weight: 600; min-width: 30px; text-align: right; }
+  .price-cell { font-weight: 600; color: var(--fire-amber); }
+
+  .action-btn {
+    background: none; border: 1px solid rgba(255,255,255,0.1);
+    color: var(--fire-muted); padding: 6px 12px;
+    font-size: 0.75rem; border-radius: 2px;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  .action-btn:hover { border-color: var(--fire-red); color: var(--fire-red); }
+  .action-btn.edit:hover { border-color: #60a5fa; color: #60a5fa; }
+
+  .inv-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0;
+    font-size: 0.85rem;
+    color: var(--fire-muted);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .add-item-btn {
+    background: var(--fire-red);
+    color: #fff;
+    padding: 10px 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8); z-index: 200;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.open { display: flex; animation: fadein 0.25s; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--fire-charcoal);
+    border: 1px solid rgba(232,41,11,0.3);
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 520px; width: 100%;
+    position: relative;
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none;
+    color: var(--fire-muted); font-size: 1.5rem;
+    cursor: pointer; line-height: 1;
+  }
+
+  .modal-close:hover { color: var(--fire-red); }
+  .form-row { margin-bottom: 1rem; }
+
+  .form-label {
+    display: block;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--fire-muted);
+    margin-bottom: 6px;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    background: var(--fire-dark);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--fire-light);
+    padding: 10px 14px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    border-radius: 2px;
+    outline: none;
+  }
+
+  .form-input:focus, .form-select:focus { border-color: var(--fire-red); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .modal-actions { display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: flex-end; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .contact-info-item {
+    display: flex; gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .contact-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: rgba(232,41,11,0.1);
+    border: 1px solid rgba(232,41,11,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .contact-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fire-muted);
+    margin-bottom: 4px;
+  }
+
+  .contact-value { font-size: 0.95rem; font-weight: 500; }
+
+  footer {
+    background: #050505;
+    border-top: 1px solid rgba(232,41,11,0.15);
+    padding: 3rem 3rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 2rem;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 0.08em;
+  }
+
+  .footer-brand span { color: var(--fire-red); }
+  .footer-copy { font-size: 0.8rem; color: var(--fire-muted); }
+  .reveal { opacity: 1; transform: translateY(0); transition: all 0.6s ease; }
+  .reveal.hidden { opacity: 0; transform: translateY(30px); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .no-results { text-align: center; padding: 4rem 2rem; color: var(--fire-muted); font-size: 0.95rem; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .contact-grid, .form-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .hero-actions { flex-direction: column; }
+    .stats-grid { flex-wrap: wrap; }
+    .stat-item { min-width: 45%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg class="flame-svg" viewBox="0 0 40 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 48C20 48 4 38 4 24C4 15 10 8 16 4C14 12 18 15 20 14C22 13 24 8 22 2C30 6 36 14 36 24C36 38 20 48 20 48Z" fill="#E8290B"/>
+        <path d="M20 48C20 48 10 40 10 30C10 24 14 19 18 16C17 20 19 23 20 22C21 21 22 18 21 14C26 17 30 22 30 30C30 40 20 48 20 48Z" fill="#F46B1B"/>
+        <path d="M20 48C20 48 14 42 14 34C14 29 17 25 20 23C19 26 20 28 21 27C22 26 23 24 22 20C26 22 26 27 26 34C26 42 20 48 20 48Z" fill="#F59E0B"/>
+      </svg>
+    </div>
+    <div class="nav-brand">RONAK <span>FIRE</span> INDUSTRIES</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-eyebrow">Certified Fire Safety Solutions</div>
+  <h1 class="hero-title">
+    <span class="line1">PROTECT</span>
+    <span class="line2">WHAT MATTERS</span>
+    <span class="line3">RONAK FIRE INDUSTRIES</span>
+  </h1>
+  <p class="hero-sub">Leading manufacturer and supplier of fire safety equipment. Trusted by industries, institutions, and homes across India since 2005.</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">Explore Products</a>
+    <a href="#contact" class="btn-outline">Get a Quote</a>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-num">18+</span><span class="stat-label">Years Experience</span></div>
+    <div class="stat-item"><span class="stat-num">5000+</span><span class="stat-label">Clients Served</span></div>
+    <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Product Variants</span></div>
+    <div class="stat-item"><span class="stat-num">24/7</span><span class="stat-label">AMC Support</span></div>
+  </div>
+</div>
+
+<section id="products">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-heading">OUR PRODUCT RANGE</h2>
+      <p style="color: var(--fire-muted); max-width: 560px; line-height: 1.8; font-size: 0.95rem;">From portable extinguishers to complete suppression systems, we supply, install, and maintain fire safety equipment that meets BIS and NBC standards.</p>
+    </div>
+    <div class="products-grid reveal" id="productsGrid"></div>
+  </div>
+</section>
+
+<section id="inventory">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Stock Management</div>
+      <h2 class="section-heading">LIVE INVENTORY</h2>
+    </div>
+
+    <div class="inv-summary reveal">
+      <div class="sum-card" style="--accent: #E8290B"><span class="sum-val" id="totalItems">0</span><span class="sum-lbl">Total Products</span></div>
+      <div class="sum-card" style="--accent: #4ade80"><span class="sum-val" id="inStockCount">0</span><span class="sum-lbl">In Stock</span></div>
+      <div class="sum-card" style="--accent: #fbbf24"><span class="sum-val" id="lowStockCount">0</span><span class="sum-lbl">Low Stock</span></div>
+      <div class="sum-card" style="--accent: #60a5fa"><span class="sum-val" id="totalValue">Rs 0</span><span class="sum-lbl">Total Value</span></div>
+    </div>
+
+    <div class="inventory-controls reveal">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search products, codes...">
+      </div>
+      <div class="filter-btns" id="filterBtns">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Extinguisher">Extinguisher</button>
+        <button class="filter-btn" data-filter="Alarm">Alarm</button>
+        <button class="filter-btn" data-filter="Hydrant">Hydrant</button>
+        <button class="filter-btn" data-filter="Sprinkler">Sprinkler</button>
+        <button class="filter-btn" data-filter="Signage">Signage</button>
+      </div>
+    </div>
+
+    <div class="inventory-table-wrap reveal">
+      <table class="inv-table">
+        <thead>
+          <tr>
+            <th data-col="name" class="sort-active">Product ↑</th>
+            <th data-col="code">Code</th>
+            <th data-col="category">Category</th>
+            <th data-col="status">Status</th>
+            <th data-col="stock">Stock</th>
+            <th data-col="price">Unit Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryBody"></tbody>
+      </table>
+    </div>
+
+    <div class="inv-footer">
+      <span id="rowCount">Showing 0 items</span>
+      <button class="add-item-btn" onclick="openModal()">+ Add Item</button>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background: var(--fire-darker);">
+  <div class="section-inner">
+    <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4rem; align-items: center;">
+      <div>
+        <div class="section-label">Our Story</div>
+        <h2 class="section-heading">BUILT ON TRUST AND PROTECTION</h2>
+        <p style="color: var(--fire-muted); line-height: 1.9; margin-bottom: 1.5rem;">Ronak Fire Industries was established with a single mission: to make quality fire safety accessible to every business and household.</p>
+        <p style="color: var(--fire-muted); line-height: 1.9; margin-bottom: 2rem;">All our products are BIS certified and comply with IS, NBC, and TAC standards. Our team handles turnkey fire protection projects across residential, commercial, industrial, and institutional sectors.</p>
+      </div>
+      <div style="background: var(--fire-charcoal); border: 1px solid rgba(232,41,11,0.2); border-radius: 4px; padding: 2.5rem;">
+        <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; margin-bottom: 1.5rem; color: var(--fire-red);">WHY CHOOSE US?</h3>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+          <li>✦ Factory-direct pricing with no middleman markups</li>
+          <li>✦ Pan-India delivery with same-day dispatch for bulk orders</li>
+          <li>✦ In-house installation and commissioning team</li>
+          <li>✦ Comprehensive AMC with priority emergency response</li>
+          <li>✦ Free site survey and fire risk assessment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-heading">CONTACT US</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <div class="contact-info-item"><div class="contact-icon">📍</div><div><div class="contact-label">Address</div><div class="contact-value">Plot No. 12, MIDC Industrial Area,<br>Bhayandar (E), Thane - 401105, Maharashtra</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-value">+91 98XXX XXXXX</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">✉</div><div><div class="contact-label">Email</div><div class="contact-value">info@ronakfireindustries.com</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">◷</div><div><div class="contact-label">Business Hours</div><div class="contact-value">Mon-Sat: 9:00 AM - 7:00 PM</div></div></div>
+      </div>
+      <form onsubmit="handleContactForm(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="form-grid">
+          <div class="form-row" style="margin-bottom: 0;"><label class="form-label">Your Name</label><input class="form-input" type="text" placeholder="Ramesh Shah" required></div>
+          <div class="form-row" style="margin-bottom: 0;"><label class="form-label">Phone</label><input class="form-input" type="tel" placeholder="+91 98000 00000" required></div>
+        </div>
+        <div class="form-row" style="margin-bottom: 0;"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="you@company.com"></div>
+        <div class="form-row" style="margin-bottom: 0;"><label class="form-label">Requirement</label><select class="form-select"><option>Fire Extinguishers</option><option>Fire Alarm System</option><option>Hydrant System</option><option>Sprinkler System</option><option>AMC Services</option><option>Complete Fire Safety Audit</option></select></div>
+        <div class="form-row" style="margin-bottom: 0;"><label class="form-label">Message</label><textarea class="form-input" rows="4" placeholder="Tell us about your project or requirements..." style="resize: vertical;"></textarea></div>
+        <button type="submit" class="btn-primary" style="align-self: flex-start;">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">RONAK <span>FIRE</span> INDUSTRIES</div>
+      <p class="footer-copy" style="margin-top: 6px;">Protecting Lives Since 2005 · BIS Certified · ISO 9001:2015</p>
+    </div>
+    <p class="footer-copy">© 2025 Ronak Fire Industries. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-title" id="modalTitle">ADD ITEM</div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Product Name</label><input class="form-input" id="f_name" type="text" placeholder="e.g. ABC Extinguisher 4kg"></div>
+      <div class="form-row"><label class="form-label">Product Code</label><input class="form-input" id="f_code" type="text" placeholder="e.g. RFI-004"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Category</label><select class="form-select" id="f_category"><option>Extinguisher</option><option>Alarm</option><option>Hydrant</option><option>Sprinkler</option><option>Signage</option></select></div>
+      <div class="form-row"><label class="form-label">Status</label><select class="form-select" id="f_status"><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option><option>On Order</option></select></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Stock Qty</label><input class="form-input" id="f_stock" type="number" min="0" placeholder="50"></div>
+      <div class="form-row"><label class="form-label">Unit Price (Rs)</label><input class="form-input" id="f_price" type="number" min="0" placeholder="450"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" style="padding: 10px 24px;" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveItem()">Save Item</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      bottom: ${Math.random() * 30}%;
+      --dx: ${(Math.random() - 0.5) * 80}px;
+      animation-duration: ${3 + Math.random() * 5}s;
+      animation-delay: ${Math.random() * 5}s;
+      width: ${1 + Math.random() * 2}px;
+      height: ${1 + Math.random() * 2}px;
+    `;
+    container.appendChild(p);
+  }
+
+  const productCards = [
+    ['Fire Fighting', 'Fire Extinguishers', 'ABC Dry Powder, CO2, Foam, Water, and Clean Agent types. ISI marked, all capacities from 1kg to 75kg.'],
+    ['Detection', 'Fire Alarm Systems', 'Conventional and addressable fire alarm panels, smoke detectors, heat detectors, and manual call points.'],
+    ['Suppression', 'Sprinkler Systems', 'Wet pipe, dry pipe, and pre-action sprinkler systems. Complete design, supply, and installation services.'],
+    ['Safety Signs', 'Emergency Signage', 'Photoluminescent and LED emergency exit signs, evacuation route boards, and safety notices.'],
+    ['Hydrant', 'Hydrant Systems', 'Internal and external hydrant systems, hose reels, landing valves, and booster fire pump sets.'],
+    ['Maintenance', 'AMC Services', 'Annual maintenance contracts for all fire safety equipment. Periodic inspection, testing, and refilling services.']
+  ];
+
+  document.getElementById('productsGrid').innerHTML = productCards.map(([tag, name, desc]) => `
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="12" width="28" height="28" rx="4" fill="#E8290B" opacity="0.15" stroke="#E8290B" stroke-width="1.5"/>
+          <path d="M26 40C26 40 17 34 17 25C17 19 21 15 24 13C23 18 26 20 27 18C28 17 29 14 28 10C33 13 36 18 36 25C36 34 26 40 26 40Z" fill="#F46B1B" opacity="0.75"/>
+        </svg>
+      </div>
+      <div class="product-tag">${tag}</div>
+      <div class="product-name">${name}</div>
+      <p class="product-desc">${desc}</p>
+      <div class="product-arrow">${name === 'AMC Services' ? 'Know More' : 'View Range'} <span>→</span></div>
+    </div>
+  `).join('');
+
+  const revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach(el => el.classList.add('hidden'));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.remove('hidden');
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  setTimeout(() => {
+    document.querySelectorAll('.reveal.hidden').forEach(el => {
+      el.classList.remove('hidden');
+      el.classList.add('visible');
+    });
+  }, 1000);
+
+  let inventory = [
+    { id: 1, name: 'ABC Dry Powder 4kg', code: 'RFI-001', category: 'Extinguisher', status: 'In Stock', stock: 85, price: 850 },
+    { id: 2, name: 'CO2 Extinguisher 2kg', code: 'RFI-002', category: 'Extinguisher', status: 'In Stock', stock: 42, price: 1400 },
+    { id: 3, name: 'Water Mist 6ltr', code: 'RFI-003', category: 'Extinguisher', status: 'Low Stock', stock: 8, price: 1200 },
+    { id: 4, name: 'Foam Extinguisher 9ltr', code: 'RFI-004', category: 'Extinguisher', status: 'In Stock', stock: 60, price: 1100 },
+    { id: 5, name: 'Smoke Detector (Conv.)', code: 'RFI-101', category: 'Alarm', status: 'In Stock', stock: 120, price: 450 },
+    { id: 6, name: 'Heat Detector', code: 'RFI-102', category: 'Alarm', status: 'In Stock', stock: 75, price: 380 },
+    { id: 7, name: 'FA Panel 4-Zone', code: 'RFI-103', category: 'Alarm', status: 'Low Stock', stock: 5, price: 8500 },
+    { id: 8, name: 'Manual Call Point', code: 'RFI-104', category: 'Alarm', status: 'In Stock', stock: 200, price: 220 },
+    { id: 9, name: 'Pendant Sprinkler', code: 'RFI-201', category: 'Sprinkler', status: 'In Stock', stock: 500, price: 95 },
+    { id: 10, name: 'Upright Sprinkler', code: 'RFI-202', category: 'Sprinkler', status: 'In Stock', stock: 350, price: 110 },
+    { id: 11, name: 'Landing Valve 63mm', code: 'RFI-301', category: 'Hydrant', status: 'In Stock', stock: 30, price: 2200 },
+    { id: 12, name: 'Hose Reel Drum 30m', code: 'RFI-302', category: 'Hydrant', status: 'Out of Stock', stock: 0, price: 3500 },
+    { id: 13, name: 'Exit Sign LED', code: 'RFI-401', category: 'Signage', status: 'In Stock', stock: 150, price: 650 },
+    { id: 14, name: 'Evacuation Route Board', code: 'RFI-402', category: 'Signage', status: 'Low Stock', stock: 12, price: 350 }
+  ];
+
+  let editId = null;
+  let sortCol = 'name';
+  let sortDir = 1;
+  let currentFilter = 'all';
+  let searchQuery = '';
+
+  function statusBadge(s) {
+    const map = { 'In Stock': 'badge-green', 'Low Stock': 'badge-amber', 'Out of Stock': 'badge-red', 'On Order': 'badge-blue' };
+    return `<span class="badge ${map[s] || 'badge-blue'}">${s}</span>`;
+  }
+
+  function stockBar(qty, status) {
+    const max = 200;
+    const pct = Math.min(100, (qty / max) * 100);
+    const color = status === 'In Stock' ? '#4ade80' : status === 'Low Stock' ? '#fbbf24' : '#f87171';
+    return `<div class="stock-bar-wrap">
+      <div class="stock-bar"><div class="stock-fill" style="width:${pct}%;background:${color}"></div></div>
+      <span class="stock-num">${qty}</span>
+    </div>`;
+  }
+
+  function renderTable() {
+    let data = [...inventory];
+
+    if (currentFilter !== 'all') data = data.filter(d => d.category === currentFilter);
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      data = data.filter(d => d.name.toLowerCase().includes(q) || d.code.toLowerCase().includes(q) || d.category.toLowerCase().includes(q));
+    }
+
+    data.sort((a, b) => {
+      let av = a[sortCol], bv = b[sortCol];
+      if (typeof av === 'string') av = av.toLowerCase();
+      if (typeof bv === 'string') bv = bv.toLowerCase();
+      return av < bv ? -sortDir : av > bv ? sortDir : 0;
+    });
+
+    const tbody = document.getElementById('inventoryBody');
+    if (!data.length) {
+      tbody.innerHTML = `<tr><td colspan="7"><div class="no-results"><div style="font-size:2rem;margin-bottom:1rem;opacity:0.3">🔥</div>No products found</div></td></tr>`;
+    } else {
+      tbody.innerHTML = data.map(d => `
+        <tr>
+          <td>${d.name}</td>
+          <td><span class="product-code">${d.code}</span></td>
+          <td>${d.category}</td>
+          <td>${statusBadge(d.status)}</td>
+          <td>${stockBar(d.stock, d.status)}</td>
+          <td class="price-cell">Rs ${d.price.toLocaleString('en-IN')}</td>
+          <td>
+            <button class="action-btn edit" onclick="editItem(${d.id})">Edit</button>
+            <button class="action-btn" onclick="deleteItem(${d.id})">Del</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('rowCount').textContent = `Showing ${data.length} of ${inventory.length} items`;
+    updateSummary();
+  }
+
+  function updateSummary() {
+    document.getElementById('totalItems').textContent = inventory.length;
+    document.getElementById('inStockCount').textContent = inventory.filter(d => d.status === 'In Stock').length;
+    document.getElementById('lowStockCount').textContent = inventory.filter(d => d.status === 'Low Stock').length;
+    const total = inventory.reduce((s, d) => s + d.stock * d.price, 0);
+    document.getElementById('totalValue').textContent = 'Rs ' + (total / 100000).toFixed(1) + 'L';
+  }
+
+  document.querySelectorAll('.inv-table th[data-col]').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      if (sortCol === col) sortDir *= -1; else { sortCol = col; sortDir = 1; }
+      document.querySelectorAll('.inv-table th').forEach(t => t.classList.remove('sort-active'));
+      th.classList.add('sort-active');
+      th.textContent = th.textContent.replace(/ [↑↓]/, '') + (sortDir === 1 ? ' ↑' : ' ↓');
+      renderTable();
+    });
+  });
+
+  document.getElementById('filterBtns').addEventListener('click', e => {
+    if (!e.target.classList.contains('filter-btn')) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    currentFilter = e.target.dataset.filter;
+    renderTable();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderTable();
+  });
+
+  function openModal(item = null) {
+    editId = item ? item.id : null;
+    document.getElementById('modalTitle').textContent = item ? 'EDIT ITEM' : 'ADD ITEM';
+    document.getElementById('f_name').value = item ? item.name : '';
+    document.getElementById('f_code').value = item ? item.code : '';
+    document.getElementById('f_category').value = item ? item.category : 'Extinguisher';
+    document.getElementById('f_status').value = item ? item.status : 'In Stock';
+    document.getElementById('f_stock').value = item ? item.stock : '';
+    document.getElementById('f_price').value = item ? item.price : '';
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function saveItem() {
+    const name = document.getElementById('f_name').value.trim();
+    const code = document.getElementById('f_code').value.trim();
+    if (!name || !code) {
+      alert('Please fill in Product Name and Code.');
+      return;
+    }
+
+    const item = {
+      id: editId || Date.now(),
+      name,
+      code,
+      category: document.getElementById('f_category').value,
+      status: document.getElementById('f_status').value,
+      stock: parseInt(document.getElementById('f_stock').value, 10) || 0,
+      price: parseInt(document.getElementById('f_price').value, 10) || 0
+    };
+
+    if (editId) {
+      const idx = inventory.findIndex(d => d.id === editId);
+      if (idx !== -1) inventory[idx] = item;
+    } else {
+      inventory.push(item);
+    }
+
+    closeModal();
+    renderTable();
+  }
+
+  function editItem(id) {
+    const item = inventory.find(d => d.id === id);
+    if (item) openModal(item);
+  }
+
+  function deleteItem(id) {
+    if (confirm('Delete this item from inventory?')) {
+      inventory = inventory.filter(d => d.id !== id);
+      renderTable();
+    }
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  });
+
+  function handleContactForm(e) {
+    e.preventDefault();
+    alert('Thank you! We will contact you shortly.');
+    e.target.reset();
+  }
+
+  renderTable();
+</script>
+</body>
+</html>
